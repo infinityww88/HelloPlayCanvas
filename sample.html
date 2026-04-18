@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>PlayCanvas Basic Example</title>
+    <script src="https://code.playcanvas.com/playcanvas-stable.min.js"></script>
+</head>
+<body>
+<canvas id="application-canvas"></canvas>
+
+<script>
+    // 获取 canvas
+    var canvas = document.getElementById('application-canvas');
+
+    // 创建应用
+    var app = new pc.Application(canvas, {
+        mouse: new pc.Mouse(canvas),
+        touch: new pc.TouchDevice(canvas)
+    });
+
+    // 启动
+    app.start();
+
+    // 自动填满屏幕
+    app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);
+    app.setCanvasResolution(pc.RESOLUTION_AUTO);
+
+    // ===== 创建立方体 =====
+    var box = new pc.Entity();
+    box.addComponent("model", {
+        type: "box"
+    });
+    app.root.addChild(box);
+
+    // ===== 添加光源 =====
+    var light = new pc.Entity();
+    light.addComponent("light", {
+        type: "directional",
+        color: new pc.Color(0.5, 0.5, 1)
+    });
+    light.setLocalEulerAngles(45, 30, 0);
+    app.root.addChild(light);
+
+    // ===== 添加相机 =====
+    var camera = new pc.Entity();
+    camera.addComponent("camera", {
+        clearColor: new pc.Color(0.1, 0.1, 0.1)
+    });
+    camera.setPosition(0, 0, 3);
+    app.root.addChild(camera);
+
+    // ===== 每帧更新（旋转立方体）=====
+    app.on("update", function (dt) {
+        box.rotate(0, 20 * dt, 0);
+    });
+</script>
+
+</body>
+</html>
